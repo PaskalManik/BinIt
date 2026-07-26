@@ -1,0 +1,1369 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>BinIT</title>
+  <!-- FontAwesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <div class="app-viewport-wrapper">
+
+    <!-- Mobile Top Status Bar -->
+    <div class="status-bar" id="app-status-bar">
+      <span>09:41</span>
+      <div class="status-bar-icons">
+        <i class="fa-solid fa-signal"></i>
+        <i class="fa-solid fa-wifi"></i>
+        <i class="fa-solid fa-battery-full"></i>
+      </div>
+    </div>
+
+    <!-- Main Screens Container -->
+    <div class="screens-container">
+
+      <!-- ================= 0. PHONE HOME-SCREEN MOCKUP ================= -->
+      <section id="screen-device-home" class="screen device-home-screen active no-padding">
+        <div class="device-icon-grid">
+          <div class="device-icon-slot filler"></div>
+          <div class="device-icon-slot filler"></div>
+          <div class="device-icon-slot filler"></div>
+          <div class="device-icon-slot filler"></div>
+          <div class="device-icon-slot binit-slot" onclick="openBinItApp()">
+            <div class="device-icon binit-app-icon">
+              <img src="./assets/logo-icon.png" alt="BinIt">
+            </div>
+            <span class="device-icon-label">BinIt</span>
+          </div>
+          <div class="device-icon-slot filler"></div>
+          <div class="device-icon-slot filler"></div>
+          <div class="device-icon-slot filler"></div>
+          <div class="device-icon-slot filler wide"></div>
+          <div class="device-icon-slot filler"></div>
+          <div class="device-icon-slot filler"></div>
+        </div>
+
+        <div class="device-widget-block"></div>
+
+        <p class="device-tap-hint">Ketuk ikon BinIt untuk membuka aplikasi</p>
+
+        <div class="device-dock">
+          <div class="device-icon-slot filler"></div>
+          <div class="device-icon-slot filler"></div>
+          <div class="device-icon-slot filler"></div>
+          <div class="device-icon-slot filler"></div>
+        </div>
+      </section>
+
+      <!-- ================= 1. SPLASH SCREEN ================= -->
+      <section id="screen-splash" class="screen splash-screen no-padding" style="justify-content:center; align-items:center;">
+        <div style="text-align:center; display:flex; flex-direction:column; align-items:center; gap:16px;">
+          <div class="binit-logo-container" style="display: flex; flex-direction: column; align-items: center; gap: 12px;">
+            <div class="binit-logo-image" style="width: 140px; height: 140px; border-radius: 30px; overflow: hidden; box-shadow: 0 10px 25px rgba(0, 166, 81, 0.3); background: white; display:flex; align-items:center; justify-content:center; padding: 20px;">
+              <img src="assets/logo-icon.png" alt="BinIT Logo" style="width: 100%; height: 100%; object-fit: contain;">
+            </div>
+            <div class="binit-logo-text" style="font-size:42px; font-weight: 800; color: var(--primary); letter-spacing: -1px;">
+              Bin-It
+            </div>
+          </div>
+          <p style="font-size:14px; font-weight:600; color:var(--text-muted);">Aplikasi Pengelolaan Sampah & Gamifikasi</p>
+        </div>
+      </section>
+
+      <!-- ================= 2. ONBOARDING SCREEN ================= -->
+      <section id="screen-onboarding" class="screen onboarding-screen no-padding">
+        <button class="btn-skip-onboarding" onclick="skipOnboarding()">Lewati</button>
+
+        <div class="onboarding-slider" id="onboarding-slider">
+          
+          <!-- Slide 1 -->
+          <div class="onboarding-slide">
+            <div class="onboarding-img-wrap">
+              <svg class="onboarding-illustration-img" viewBox="0 0 270 270" xmlns="http://www.w3.org/2000/svg">
+                <circle cx="135" cy="135" r="120" fill="#E6F6ED"/>
+                <ellipse cx="135" cy="225" rx="80" ry="12" fill="#D7EFE0"/>
+                <rect x="70" y="120" width="46" height="70" rx="10" fill="#00A651"/>
+                <circle cx="93" cy="98" r="20" fill="#FFD9B3"/>
+                <rect x="150" y="100" width="42" height="90" rx="10" fill="#008741"/>
+                <circle cx="171" cy="80" r="18" fill="#FFD9B3"/>
+                <rect x="118" y="150" width="34" height="60" rx="8" fill="#FF9500"/>
+                <circle cx="135" cy="132" r="15" fill="#FFD9B3"/>
+                <path d="M60 145 q75 -40 150 0" stroke="#00A651" stroke-width="6" fill="none" stroke-linecap="round"/>
+                <circle cx="200" cy="60" r="8" fill="#FFB84D"/>
+                <circle cx="70" cy="55" r="6" fill="#FFB84D"/>
+                <circle cx="215" cy="150" r="6" fill="#00A651"/>
+              </svg>
+            </div>
+            <h2 class="onboarding-title">Membersihkan bersama keluarga</h2>
+            <p class="onboarding-desc">Jadikan momen bersih-bersih jadi seru bersama keluarga. Raih poin, capai tujuan, dan jaga bumi bareng orang tersayang!</p>
+          </div>
+
+          <!-- Slide 2 -->
+          <div class="onboarding-slide">
+            <div class="onboarding-img-wrap">
+              <svg class="onboarding-illustration-img" viewBox="0 0 270 270" xmlns="http://www.w3.org/2000/svg">
+                <circle cx="135" cy="135" r="120" fill="#E6F6ED"/>
+                <circle cx="135" cy="140" r="85" fill="#00A651"/>
+                <path d="M60 110 q75 -25 150 0" stroke="#008741" stroke-width="5" fill="none" opacity="0.6"/>
+                <path d="M55 150 q80 30 160 0" stroke="#008741" stroke-width="5" fill="none" opacity="0.6"/>
+                <path d="M70 180 q65 22 130 0" stroke="#008741" stroke-width="5" fill="none" opacity="0.6"/>
+                <path d="M135 55 v170" stroke="#008741" stroke-width="5" opacity="0.5"/>
+                <path d="M110 70 q20 30 0 60 q-20 30 0 60" stroke="#7CE0A6" stroke-width="4" fill="none"/>
+                <circle cx="135" cy="140" r="85" fill="none" stroke="white" stroke-width="4" opacity="0.4"/>
+                <path d="M205 90 l10 -10 M225 110 l14 -4" stroke="#FF9500" stroke-width="5" stroke-linecap="round"/>
+                <path d="M65 90 l-10 -10 M45 110 l-14 -4" stroke="#FF9500" stroke-width="5" stroke-linecap="round"/>
+                <circle cx="200" cy="200" r="7" fill="#FFB84D"/>
+                <circle cx="65" cy="205" r="5" fill="#00A651"/>
+              </svg>
+            </div>
+            <h2 class="onboarding-title">Ayo Hijaukan Dunia!</h2>
+            <p class="onboarding-desc">Ubah aktivitas bersih-bersih jadi permainan seru. Tantang keluargamu, kumpulkan bintang, dan menangkan badge kebersihan!</p>
+          </div>
+
+          <!-- Slide 3 -->
+          <div class="onboarding-slide">
+            <div class="onboarding-img-wrap">
+              <svg class="onboarding-illustration-img" viewBox="0 0 270 270" xmlns="http://www.w3.org/2000/svg">
+                <circle cx="135" cy="135" r="120" fill="#E6F6ED"/>
+                <ellipse cx="135" cy="215" rx="90" ry="10" fill="#D7EFE0"/>
+                <polygon points="135,55 205,110 205,110 65,110" fill="#008741"/>
+                <rect x="75" y="110" width="120" height="95" rx="6" fill="#00A651"/>
+                <rect x="110" y="150" width="30" height="55" rx="4" fill="#E6F6ED"/>
+                <rect x="150" y="130" width="26" height="26" rx="4" fill="#E6F6ED"/>
+                <rect x="94" y="130" width="26" height="26" rx="4" fill="#E6F6ED"/>
+                <circle cx="123" cy="177" r="3" fill="#008741"/>
+                <rect x="60" y="150" width="18" height="55" rx="6" fill="#FF9500"/>
+                <circle cx="69" cy="145" r="10" fill="#FFD9B3"/>
+                <rect x="150" y="185" width="18" height="8" rx="4" fill="#6B4A2F"/>
+              </svg>
+            </div>
+            <h2 class="onboarding-title">Lingkungan yang menyenangkan dimulai dari rumah</h2>
+            <p class="onboarding-desc">Bersihkan lingkungan mulai dari rumah. Main sambil belajar mencintai bumi bersama keluarga tercinta.</p>
+          </div>
+
+        </div>
+
+        <div class="onboarding-dots">
+          <span class="onboarding-dot active"></span>
+          <span class="onboarding-dot"></span>
+          <span class="onboarding-dot"></span>
+        </div>
+
+        <button class="floating-next-btn" id="btn-next-onboarding">
+          <i class="fa-solid fa-arrow-right"></i>
+        </button>
+      </section>
+
+      <!-- ================= 3. LOGIN SCREEN ================= -->
+      <section id="screen-login" class="screen">
+        <div class="auth-container">
+          <div class="auth-logo-center">
+            <img src="assets/logo-icon.png" alt="BinIt Logo" class="auth-logo-img">
+          </div>
+
+          <h3 class="auth-title">Masuk ke akun Anda</h3>
+
+          <form onsubmit="event.preventDefault(); handleLogin();" style="width:100%;">
+            <div class="form-group">
+              <div class="input-box">
+                <i class="fa-regular fa-address-card"></i>
+                <input type="text" placeholder="Nama Pengguna" value="Wojtyla" required>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <div class="input-box">
+                <i class="fa-solid fa-lock"></i>
+                <input type="password" id="login-pass" placeholder="Kata Sandi" value="123456" required>
+                <i class="fa-regular fa-eye toggle-pass" onclick="togglePassword('login-pass', this)"></i>
+              </div>
+            </div>
+
+            <button type="submit" class="btn-primary">Masuk Sekarang</button>
+          </form>
+
+          <div class="auth-divider">Atau</div>
+
+          <button class="btn-outline" onclick="handleLogin()">
+            <img src="https://www.svgrepo.com/show/475656/google-color.svg" width="16" alt="Google">
+            Masuk dengan Google
+          </button>
+
+          <p style="text-align:center; font-size:14px; margin-top:24px; color:var(--text-muted);">
+            Belum punya akun? <a href="#" onclick="navigateTo('screen-register')" style="color:var(--primary); font-weight:700;">Daftar</a>
+          </p>
+        </div>
+      </section>
+
+      <!-- ================= 4. REGISTER SCREEN ================= -->
+      <section id="screen-register" class="screen">
+        <div class="auth-container">
+          <div class="auth-logo-center">
+            <img src="assets/logo-icon.png" alt="BinIt Logo" class="auth-logo-img">
+          </div>
+
+          <h3 class="auth-title">Daftarkan akun Anda</h3>
+
+          <form onsubmit="event.preventDefault(); handleLogin();" style="width:100%;">
+            <div class="form-group">
+              <div class="input-box">
+                <i class="fa-regular fa-user"></i>
+                <input type="text" placeholder="Nama Pengguna" required>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <div class="input-box">
+                <i class="fa-regular fa-envelope"></i>
+                <input type="email" placeholder="Email" required>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <div class="input-box">
+                <i class="fa-solid fa-lock"></i>
+                <input type="password" id="reg-pass" placeholder="Kata Sandi" required>
+                <i class="fa-regular fa-eye toggle-pass" onclick="togglePassword('reg-pass', this)"></i>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <div class="input-box">
+                <i class="fa-solid fa-shield-halved"></i>
+                <input type="password" id="reg-confirm-pass" placeholder="Konfirmasi Kata Sandi" required>
+                <i class="fa-regular fa-eye toggle-pass" onclick="togglePassword('reg-confirm-pass', this)"></i>
+              </div>
+            </div>
+
+            <button type="submit" class="btn-primary">Buat Akun</button>
+          </form>
+
+          <div class="auth-divider">Atau</div>
+
+          <button class="btn-outline" onclick="handleLogin()">
+            <img src="https://www.svgrepo.com/show/475656/google-color.svg" width="20" alt="Google">
+            Masuk dengan Google
+          </button>
+
+          <p style="text-align:center; font-size:14px; margin-top:24px; color:var(--text-muted);">
+            Sudah punya akun? <a href="#" onclick="navigateTo('screen-login')" style="color:var(--primary); font-weight:700;">Masuk</a>
+          </p>
+        </div>
+      </section>
+
+      <!-- ================= 5. HOME DASHBOARD SCREEN ================= -->
+      <section id="screen-home" class="screen">
+        
+        <!-- Header Banner -->
+        <header class="app-header">
+          <div class="user-welcome">
+            <div class="user-avatar" onclick="navigateTo('screen-profile')">
+              <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=150&q=80" alt="User Avatar">
+            </div>
+            <div class="user-meta">
+              <span class="user-greeting">Halo, Wojtyla 👋</span>
+              <span class="user-location"><i class="fa-solid fa-location-dot"></i> Medan, Indonesia</span>
+            </div>
+          </div>
+          <div class="header-actions">
+            <div class="header-bints-pill" onclick="navigateTo('screen-voucher')">
+              <i class="fa-solid fa-coins"></i>
+              <span id="header-bints-val">3,081 Bints</span>
+            </div>
+            <button class="icon-circle-btn" onclick="navigateTo('screen-notification')">
+              <i class="fa-solid fa-bell"></i>
+              <span class="badge-dot"></span>
+            </button>
+          </div>
+        </header>
+
+        <!-- TPA Banner Search -->
+        <div class="banner-tpa banner-tpa-top" onclick="navigateTo('screen-tpa-map')">
+          <div class="banner-tpa-info">
+            <div class="banner-title"><i class="fa-solid fa-map-pin"></i> TPA Terdekat</div>
+            <div class="banner-sub">Temukan tempat penyetoran sampah terdekat di Medan</div>
+          </div>
+          <button class="btn-tpa-action">Cari TPA</button>
+        </div>
+
+        <!-- Carousel Misi Terkini -->
+        <div class="section-header">
+          <h3>Misi Terkini</h3>
+          <a href="#" onclick="navigateTo('screen-misi')">Lihat Semua</a>
+        </div>
+
+        <div class="horizontal-scroll-list">
+          <div class="mission-horizontal-card" onclick="navigateTo('screen-misi-detail')">
+            <span class="mission-tag tag-team">Team Mission</span>
+            <h4 class="mission-card-title">Beach Clean-Up</h4>
+            <p class="mission-card-desc">Clear plastic in Bali Lestari Beach</p>
+            <div class="mission-footer-info">
+              <span><i class="fa-solid fa-location-arrow"></i> 2.5 km away</span>
+              <span class="reward-pill">+200 Bints</span>
+            </div>
+          </div>
+
+          <div class="mission-horizontal-card" onclick="navigateTo('screen-misi-detail')">
+            <span class="mission-tag tag-solo">Individual Mission</span>
+            <h4 class="mission-card-title">Organic Waste</h4>
+            <p class="mission-card-desc">Collect and store organic waste</p>
+            <div class="mission-footer-info">
+              <span><i class="fa-solid fa-globe"></i> Anywhere</span>
+              <span class="reward-pill">+90 Bints</span>
+            </div>
+          </div>
+
+          <div class="mission-horizontal-card" onclick="navigateTo('screen-misi-detail')">
+            <span class="mission-tag tag-team">Team Mission</span>
+            <h4 class="mission-card-title">Park Sweep</h4>
+            <p class="mission-card-desc">Clean dry leaves & trash in City Park</p>
+            <div class="mission-footer-info">
+              <span><i class="fa-solid fa-location-arrow"></i> 1.2 km away</span>
+              <span class="reward-pill">+180 Bints</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Leaderboard Preview -->
+        <div class="section-header">
+          <h3>Leaderboard Top 3</h3>
+          <a href="#" onclick="navigateTo('screen-leaderboard')">Lihat Papan Peringkat</a>
+        </div>
+
+        <div class="leaderboard-preview-list">
+          <div class="lb-preview-item rank-1">
+            <div class="lb-rank-badge">1</div>
+            <img src="https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?auto=format&fit=crop&w=100&q=80" alt="Clint" class="lb-avatar">
+            <div class="lb-details">
+              <span class="lb-name">Clint</span>
+              <span class="lb-sub">Pahlawan Lingkungan</span>
+            </div>
+            <span class="lb-score">201 exp</span>
+          </div>
+
+          <div class="lb-preview-item rank-2">
+            <div class="lb-rank-badge">2</div>
+            <img src="https://images.unsplash.com/photo-1570295999919-56ceb5ecca61?auto=format&fit=crop&w=100&q=80" alt="Michael" class="lb-avatar">
+            <div class="lb-details">
+              <span class="lb-name">Michael</span>
+              <span class="lb-sub">Penjaga Bumi</span>
+            </div>
+            <span class="lb-score">193 exp</span>
+          </div>
+
+          <div class="lb-preview-item rank-3">
+            <div class="lb-rank-badge">3</div>
+            <img src="https://images.unsplash.com/photo-1580489944761-15a19d654956?auto=format&fit=crop&w=100&q=80" alt="Leo" class="lb-avatar">
+            <div class="lb-details">
+              <span class="lb-name">Leo</span>
+              <span class="lb-sub">Pejuang Hijau</span>
+            </div>
+            <span class="lb-score">182 exp</span>
+          </div>
+        </div>
+
+        <!-- Rekomendasi Teman -->
+        <div class="section-header">
+          <h3>Rekomendasi Teman</h3>
+          <a href="#" onclick="navigateTo('screen-friends')">Lihat Semua</a>
+        </div>
+        <div class="horizontal-scroll-list" style="padding-bottom: 12px;">
+          <div class="friend-card">
+            <img src="https://images.unsplash.com/photo-1527980965255-d3b416303d12?auto=format&fit=crop&w=120&q=80" alt="Paskal" class="friend-avatar">
+            <div class="friend-name">Paskal Irvaldi</div>
+            <div class="friend-status">Dari kontakmu</div>
+            <button class="btn-follow">Ikuti</button>
+          </div>
+          <div class="friend-card">
+            <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=120&q=80" alt="Alfi" class="friend-avatar">
+            <div class="friend-name">Alfi Syahrin</div>
+            <div class="friend-status">Mengikutimu</div>
+            <button class="btn-follow">Ikuti</button>
+          </div>
+          <div class="friend-card">
+            <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=120&q=80" alt="Ferdyan" class="friend-avatar">
+            <div class="friend-name">Ferdyan Darwis</div>
+            <div class="friend-status">Mengikutimu</div>
+            <button class="btn-follow">Ikuti</button>
+          </div>
+          <div class="friend-card">
+            <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=120&q=80" alt="Rahmat" class="friend-avatar">
+            <div class="friend-name">Rahmat Maulana</div>
+            <div class="friend-status">Mengikutimu</div>
+            <button class="btn-follow">Ikuti</button>
+          </div>
+        </div>
+
+        <!-- Rekomendasi Voucher -->
+        <div class="section-header">
+          <h3>Rekomendasi Voucher</h3>
+          <a href="#" onclick="navigateTo('screen-voucher')">Lihat Kupon</a>
+        </div>
+        
+        <div class="voucher-grid">
+          <div class="voucher-card brand-indomaret" onclick="redeemVoucher('Indomaret Rp50.000', 10000)">
+            <div class="voucher-top-banner">
+              <span class="brand-text">INDOMARET</span>
+              <span class="voucher-amount">Rp50.000</span>
+            </div>
+            <div class="voucher-body">
+              <h4>Indomaret Rp50.000</h4>
+              <p>e-voucher belanja</p>
+              <div class="voucher-price">10,000 Bints</div>
+            </div>
+          </div>
+
+          <div class="voucher-card brand-grab" onclick="redeemVoucher('GrabFood Rp25.000', 5000)">
+            <div class="voucher-top-banner">
+              <span class="brand-text">GRABFOOD</span>
+              <span class="voucher-amount">Rp25.000</span>
+            </div>
+            <div class="voucher-body">
+              <h4>GrabFood Rp25.000</h4>
+              <p>e-voucher kuliner</p>
+              <div class="voucher-price">5,000 Bints</div>
+            </div>
+          </div>
+        </div>
+
+      </section>
+
+      <!-- ================= 6. SCAN / SETOR SAMPAH SCREEN ================= -->
+      <section id="screen-scan" class="screen no-padding">
+        <div class="scan-camera-full">
+          <button class="btn-back scan-back-btn" onclick="resetScanScreen(); navigateTo('screen-home')"><i class="fa-solid fa-arrow-left"></i></button>
+
+          <div class="scan-item-chip" id="scan-item-chip" style="display:none;">
+            <span id="scan-item-name">Kaleng</span>
+            <span class="scan-item-chip-bints" id="scan-item-bints-val">1 Bints</span>
+          </div>
+
+          <img id="scan-captured-img" class="scan-captured-img" src="" alt="Sampah terdeteksi" style="display:none;">
+
+          <div class="laser-scanner-line" id="scan-laser"></div>
+          <div class="qr-target-box-lg" id="scan-target"></div>
+          <p class="qr-hint-text" id="scan-hint">Arahkan kamera ke sampah untuk memindai</p>
+
+          <button class="btn-simulate-scan" id="btn-simulate-scan" onclick="simulateScan()">
+            <i class="fa-solid fa-camera"></i> Pindai Sekarang
+          </button>
+        </div>
+
+        <div class="scan-action-row" id="scan-action-row" style="display:none;">
+          <button class="scan-action-btn" onclick="chooseDisposalMethod('pickup')">
+            <div class="scan-action-icon"><i class="fa-solid fa-truck"></i></div>
+            <span>Pick Up</span>
+            <small>Dijemput ke rumah</small>
+          </button>
+          <button class="scan-action-btn" onclick="chooseDisposalMethod('selfstore')">
+            <div class="scan-action-icon selfstore"><i class="fa-solid fa-box-archive"></i></div>
+            <span>Self Store</span>
+            <small>Antar sendiri ke TPA</small>
+          </button>
+        </div>
+      </section>
+
+      <!-- ================= 6b. PICK UP SCREEN ================= -->
+      <section id="screen-pickup" class="screen">
+        <div class="page-top-nav">
+          <button class="btn-back" onclick="navigateTo('screen-scan')"><i class="fa-solid fa-arrow-left"></i></button>
+          <h3 class="page-header-title">Pick Up</h3>
+        </div>
+
+        <div class="disposal-detail-body">
+          <h4 class="disposal-section-title">Detail Penjemputan</h4>
+
+          <div class="disposal-item-card">
+            <img src="assets/kaleng.jpg" alt="Sampah" class="disposal-item-img">
+            <div class="disposal-item-info">
+              <span class="disposal-item-label">Jenis Sampah</span>
+              <span class="disposal-item-name">Kaleng</span>
+              <span class="disposal-item-bints">1 Bints</span>
+            </div>
+            <i class="fa-solid fa-chevron-right arrow"></i>
+          </div>
+
+          <div class="disposal-item-card" onclick="navigateTo('screen-calculator')">
+            <div class="disposal-weight-icon"><i class="fa-solid fa-weight-hanging"></i></div>
+            <div class="disposal-item-info">
+              <span class="disposal-item-label">Total Berat</span>
+            </div>
+            <span class="disposal-choose-text">Pilih</span>
+            <i class="fa-solid fa-chevron-right arrow"></i>
+          </div>
+
+          <div class="disposal-mock-map">
+            <div class="disposal-map-pin"><i class="fa-solid fa-location-dot"></i></div>
+            <span class="disposal-map-city">Medan</span>
+          </div>
+
+          <div class="disposal-transport-row">
+            <div class="disposal-transport-icon"><i class="fa-solid fa-car-side"></i></div>
+            <div class="disposal-item-info">
+              <span class="disposal-item-name">Mobil</span>
+              <span class="disposal-item-label">Dijemput dalam 1-6 jam</span>
+            </div>
+          </div>
+
+          <button class="btn-primary" onclick="confirmPickup()">Pick Up Sekarang</button>
+        </div>
+      </section>
+
+      <!-- ================= 6c. SELF STORE SCREEN ================= -->
+      <section id="screen-selfstore" class="screen">
+        <div class="page-top-nav">
+          <button class="btn-back" onclick="navigateTo('screen-scan')"><i class="fa-solid fa-arrow-left"></i></button>
+          <h3 class="page-header-title">Self Store</h3>
+        </div>
+
+        <div class="disposal-detail-body">
+          <h4 class="disposal-section-title">Detail Penyetoran</h4>
+
+          <div class="disposal-item-card">
+            <img src="assets/kaleng.jpg" alt="Sampah" class="disposal-item-img">
+            <div class="disposal-item-info">
+              <span class="disposal-item-label">Jenis Sampah</span>
+              <span class="disposal-item-name">Kaleng</span>
+              <span class="disposal-item-bints">1 Bints</span>
+            </div>
+            <i class="fa-solid fa-chevron-right arrow"></i>
+          </div>
+
+          <div class="disposal-item-card" onclick="navigateTo('screen-calculator')">
+            <div class="disposal-weight-icon"><i class="fa-solid fa-weight-hanging"></i></div>
+            <div class="disposal-item-info">
+              <span class="disposal-item-label">Total Berat</span>
+            </div>
+            <span class="disposal-choose-text">Pilih</span>
+            <i class="fa-solid fa-chevron-right arrow"></i>
+          </div>
+
+          <div class="disposal-mock-map">
+            <div class="disposal-map-pin"><i class="fa-solid fa-location-dot"></i></div>
+            <span class="disposal-map-city">Medan</span>
+          </div>
+
+          <div class="disposal-item-card" onclick="navigateTo('screen-tpa-map')">
+            <div class="disposal-weight-icon"><i class="fa-solid fa-location-dot"></i></div>
+            <div class="disposal-item-info">
+              <span class="disposal-item-label">Lokasi Setor</span>
+            </div>
+            <span class="disposal-choose-text">Pilih</span>
+            <i class="fa-solid fa-chevron-right arrow"></i>
+          </div>
+
+          <button class="btn-primary" onclick="confirmSelfStore()">Setor Sekarang</button>
+        </div>
+      </section>
+
+      <!-- ================= 6d. MANUAL DEPOSIT CALCULATOR (reached via Self Store map / TPA) ================= -->
+      <section id="screen-calculator" class="screen">
+        <div class="page-top-nav">
+          <button class="btn-back" onclick="navigateTo('screen-scan')"><i class="fa-solid fa-arrow-left"></i></button>
+          <h3 class="page-header-title">Simulasi Penyetoran</h3>
+        </div>
+
+        <!-- Deposit Calculator Card -->
+        <div class="calculator-card">
+          <h4>Simulasi Penyetoran Sampah</h4>
+          <div class="waste-type-selector">
+            <button class="type-btn active" onclick="selectWasteType(this, 'Plastik', 50)">Plastik</button>
+            <button class="type-btn" onclick="selectWasteType(this, 'Kertas', 40)">Kertas</button>
+            <button class="type-btn" onclick="selectWasteType(this, 'Logam', 100)">Logam</button>
+            <button class="type-btn" onclick="selectWasteType(this, 'Organik', 30)">Organik</button>
+          </div>
+
+          <div class="weight-control-row">
+            <span>Berat Sampah:</span>
+            <div class="weight-counter">
+              <button onclick="adjustWeight(-0.5)"><i class="fa-solid fa-minus"></i></button>
+              <span id="weight-display">2.5 Kg</span>
+              <button onclick="adjustWeight(0.5)"><i class="fa-solid fa-plus"></i></button>
+            </div>
+          </div>
+
+          <div class="calc-reward-summary">
+            <div>Estimasi Hasil:</div>
+            <div class="calc-points" id="calc-result">+125 Bints (+25 exp)</div>
+          </div>
+
+          <button class="btn-primary" onclick="processDeposit()">Konfirmasi Penyetoran Sampah</button>
+        </div>
+      </section>
+
+      <!-- ================= 7. MISI HUBS SCREEN ================= -->
+      <section id="screen-misi" class="screen">
+        <div class="page-top-nav">
+          <button class="btn-back" onclick="navigateTo('screen-home')"><i class="fa-solid fa-arrow-left"></i></button>
+          <h3 class="page-header-title">Misi & Tantangan</h3>
+        </div>
+
+        <div class="misi-filter-tabs">
+          <button class="tab-btn active">Semua Misi</button>
+          <button class="tab-btn">Team</button>
+          <button class="tab-btn">Individu</button>
+        </div>
+
+        <div class="mission-vertical-list">
+          <div class="mission-full-item" onclick="navigateTo('screen-misi-detail')">
+            <img src="https://images.unsplash.com/photo-1618477461853-cf6ed80faba5?auto=format&fit=crop&w=400&q=80" alt="Beach" class="mission-banner-img">
+            <div class="mission-full-body">
+              <span class="mission-tag tag-team">Team Mission</span>
+              <h4>Beach Clean-Up</h4>
+              <p>Clean plastic waste in Pantai Bali Lestari bersama relawan.</p>
+              <div class="mission-full-meta">
+                <span><i class="fa-solid fa-calendar"></i> 15 April 2025</span>
+                <span class="reward-pill">+200 Bints</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="mission-full-item" onclick="navigateTo('screen-misi-detail')">
+            <img src="https://images.unsplash.com/photo-1532996122724-e3c354a0b15b?auto=format&fit=crop&w=400&q=80" alt="Park" class="mission-banner-img">
+            <div class="mission-full-body">
+              <span class="mission-tag tag-solo">Individual Mission</span>
+              <h4>Organic Compost Master</h4>
+              <p>Kumpulkan 5kg sampah organik untuk dijadikan pupuk kompos.</p>
+              <div class="mission-full-meta">
+                <span><i class="fa-solid fa-calendar"></i> Berakhir 3 hari lagi</span>
+                <span class="reward-pill">+150 Bints</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= 8. MISI DETAIL SCREEN ================= -->
+      <section id="screen-misi-detail" class="screen">
+        <div class="page-top-nav">
+          <button class="btn-back" onclick="navigateTo('screen-misi')"><i class="fa-solid fa-arrow-left"></i></button>
+          <h3 class="page-header-title">Detail Misi</h3>
+        </div>
+
+        <div class="misi-detail-card">
+          <img src="https://images.unsplash.com/photo-1618477461853-cf6ed80faba5?auto=format&fit=crop&w=600&q=80" alt="Beach Clean Up" class="misi-detail-banner">
+          
+          <div class="misi-detail-content">
+            <span class="mission-tag tag-team">Team Mission</span>
+            <h2>Beach Clean Up</h2>
+            <div class="misi-date"><i class="fa-solid fa-calendar-day"></i> 15 April 2025</div>
+            
+            <div class="misi-reward-box">
+              <span class="reward-bints">+200 Bints</span>
+              <span class="reward-exp">+20 exp</span>
+            </div>
+
+            <div class="misi-desc-section">
+              <h4>Deskripsi Tantangan</h4>
+              <p>Bergabunglah dengan komunitas pemuda peduli lingkungan Medan untuk membersihkan pesisir pantai Bali Lestari. Bawa kantong sampah daur ulangmu dan dapatkan bonus Bints bertambah!</p>
+            </div>
+
+            <div class="misi-participants">
+              <h4 id="misi-participant-label">Partisipan (12 Orang)</h4>
+              <div class="participant-avatars" id="misi-participant-avatars">
+                <img src="https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?auto=format&fit=crop&w=100&q=80" alt="Clint">
+                <img src="https://images.unsplash.com/photo-1570295999919-56ceb5ecca61?auto=format&fit=crop&w=100&q=80" alt="Michael">
+                <img src="https://images.unsplash.com/photo-1580489944761-15a19d654956?auto=format&fit=crop&w=100&q=80" alt="Leo">
+                <div class="avatar-more" id="misi-avatar-more">+9</div>
+              </div>
+            </div>
+
+            <button class="btn-primary" id="btn-ikuti-misi" onclick="ikutiMisi()">Ikuti Misi Ini</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= 9. LEADERBOARD SCREEN ================= -->
+      <section id="screen-leaderboard" class="screen">
+        <div class="page-top-nav">
+          <button class="btn-back" onclick="navigateTo('screen-home')"><i class="fa-solid fa-arrow-left"></i></button>
+          <h3 class="page-header-title">Papan Peringkat</h3>
+        </div>
+
+        <div class="podium-container">
+          <!-- Rank 2 -->
+          <div class="podium-step step-2">
+            <img src="https://images.unsplash.com/photo-1570295999919-56ceb5ecca61?auto=format&fit=crop&w=120&q=80" alt="Michael" class="podium-avatar">
+            <div class="podium-name">Michael</div>
+            <div class="podium-exp">193 exp</div>
+            <div class="podium-block">2</div>
+          </div>
+          <!-- Rank 1 -->
+          <div class="podium-step step-1">
+            <div class="crown-icon"><i class="fa-solid fa-crown"></i></div>
+            <img src="https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?auto=format&fit=crop&w=120&q=80" alt="Clint" class="podium-avatar">
+            <div class="podium-name">Clint</div>
+            <div class="podium-exp">201 exp</div>
+            <div class="podium-block">1</div>
+          </div>
+          <!-- Rank 3 -->
+          <div class="podium-step step-3">
+            <img src="https://images.unsplash.com/photo-1580489944761-15a19d654956?auto=format&fit=crop&w=120&q=80" alt="Leo" class="podium-avatar">
+            <div class="podium-name">Leo</div>
+            <div class="podium-exp">182 exp</div>
+            <div class="podium-block">3</div>
+          </div>
+        </div>
+
+        <div class="lb-full-list">
+          <div class="lb-item-row user-row">
+            <span class="row-rank">#4</span>
+            <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=100&q=80" alt="Wojtyla" class="row-avatar">
+            <div class="row-info">
+              <span class="row-name">Wojtyla (Anda)</span>
+              <span class="row-badge">Pahlawan Medan</span>
+            </div>
+            <span class="row-score">175 exp</span>
+          </div>
+
+          <div class="lb-item-row">
+            <span class="row-rank">#5</span>
+            <img src="https://images.unsplash.com/photo-1527980965255-d3b416303d12?auto=format&fit=crop&w=100&q=80" alt="User" class="row-avatar">
+            <div class="row-info">
+              <span class="row-name">Paskal Irvaldi</span>
+              <span class="row-badge">Penyetor Aktif</span>
+            </div>
+            <span class="row-score">160 exp</span>
+          </div>
+
+          <div class="lb-item-row">
+            <span class="row-rank">#6</span>
+            <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=100&q=80" alt="User" class="row-avatar">
+            <div class="row-info">
+              <span class="row-name">Alfi Syahrin</span>
+              <span class="row-badge">Pemula Hijau</span>
+            </div>
+            <span class="row-score">142 exp</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= 10. TPA MAP SCREEN ================= -->
+      <section id="screen-tpa-map" class="screen no-padding">
+        <!-- Full-bleed decorative map -->
+        <div class="tpa-map-full" id="tpa-map-full">
+          <button class="btn-back tpa-map-back-btn" onclick="navigateTo('screen-home')"><i class="fa-solid fa-arrow-left"></i></button>
+          <div class="tpa-map-overlay-label"><i class="fa-solid fa-location-dot"></i> Medan, Indonesia</div>
+
+          <!-- Road grid decoration -->
+          <div class="tpa-road tpa-road-h" style="top:38%;"></div>
+          <div class="tpa-road tpa-road-h" style="top:62%;"></div>
+          <div class="tpa-road tpa-road-v" style="left:30%;"></div>
+          <div class="tpa-road tpa-road-v" style="left:68%;"></div>
+
+          <!-- Green zones -->
+          <div class="tpa-green-zone" style="top:15%;left:10%;width:55px;height:40px;"></div>
+          <div class="tpa-green-zone" style="top:58%;left:70%;width:45px;height:35px;"></div>
+
+          <!-- Map pins -->
+          <div class="tpa-map-pin" style="top:35%;left:26%;" onclick="selectTpaPin(this,'TPA Terjun Marelan','Jl. Terjun No. 1, Medan (4.2 km)','4.2 km','07:00 - 16:00')">
+            <div class="tpa-pin-inner"><i class="fa-solid fa-trash-can"></i></div>
+            <div class="tpa-pin-label">TPA Terjun</div>
+          </div>
+          <div class="tpa-map-pin active-pin" style="top:52%;left:62%;" onclick="selectTpaPin(this,'TPS 3R Medan Baru','Jl. Dr. Mansyur No. 12, Medan (1.1 km)','1.1 km','08:00 - 17:00')">
+            <div class="tpa-pin-inner"><i class="fa-solid fa-recycle"></i></div>
+            <div class="tpa-pin-label">TPS 3R</div>
+          </div>
+          <div class="tpa-map-pin" style="top:22%;left:58%;" onclick="selectTpaPin(this,'Bank Sampah Helvetia','Jl. Helvetia Tengah No. 5 (2.8 km)','2.8 km','08:00 - 15:00')">
+            <div class="tpa-pin-inner"><i class="fa-solid fa-leaf"></i></div>
+            <div class="tpa-pin-label">Bank Sampah</div>
+          </div>
+
+          <!-- User location dot -->
+          <div class="tpa-user-dot" style="top:62%;left:50%;">
+            <div class="tpa-user-pulse"></div>
+          </div>
+        </div>
+
+        <!-- Bottom info card slides up from outside -->
+        <div class="tpa-info-card-new" id="tpa-info-card">
+          <div class="tpa-info-handle"></div>
+          <div class="tpa-info-header">
+            <div class="tpa-info-icon"><i class="fa-solid fa-recycle"></i></div>
+            <div class="tpa-info-text">
+              <h4 id="tpa-name">TPS 3R Medan Baru</h4>
+              <p id="tpa-address"><i class="fa-solid fa-location-dot"></i> Jl. Dr. Mansyur No. 12, Medan</p>
+            </div>
+            <div class="tpa-dist-badge" id="tpa-dist-badge">1.1 km</div>
+          </div>
+          <div class="tpa-info-row">
+            <div class="tpa-status-open"><i class="fa-solid fa-clock"></i> Buka &bull; <span id="tpa-hours">08:00 - 17:00</span> WIB</div>
+            <div class="tpa-rating"><i class="fa-solid fa-star"></i> 4.8</div>
+          </div>
+          <div class="tpa-info-chips">
+            <span class="tpa-chip"><i class="fa-solid fa-bottle-water"></i> Plastik</span>
+            <span class="tpa-chip"><i class="fa-regular fa-newspaper"></i> Kertas</span>
+            <span class="tpa-chip"><i class="fa-solid fa-cog"></i> Logam</span>
+          </div>
+          <button class="btn-googlemaps" onclick="openDirectionsModal()">
+            <svg width="18" height="18" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M43.6 20.2H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.1 8 2.9l5.7-5.7C34.5 6.5 29.5 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.6-.4-3.8z" fill="#FFC107"/><path d="M6.3 14.7l6.6 4.8C14.7 16 19 13 24 13c3.1 0 5.8 1.1 8 2.9l5.7-5.7C34.5 6.5 29.5 4 24 4 16.3 4 9.7 8.3 6.3 14.7z" fill="#FF3D00"/><path d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.3 35.5 26.8 36 24 36c-5.2 0-9.7-3.3-11.3-8H6.4C9.8 36.8 16.3 44 24 44z" fill="#4CAF50"/><path d="M43.6 20.2H42V20H24v8h11.3c-.8 2.3-2.3 4.2-4.2 5.6l6.2 5.2C37.2 38.1 44 33 44 24c0-1.3-.1-2.6-.4-3.8z" fill="#1976D2"/></svg>
+            Buka di Google Maps
+          </button>
+        </div>
+      </section>
+
+      <!-- ================= 11. VOUCHER MARKETPLACE SCREEN ================= -->
+      <section id="screen-voucher" class="screen">
+        <div class="page-top-nav">
+          <button class="btn-back" onclick="navigateTo('screen-home')"><i class="fa-solid fa-arrow-left"></i></button>
+          <h3 class="page-header-title">Tukar Voucher Bints</h3>
+        </div>
+
+        <div class="balance-strip">
+          <span>Saldo Anda:</span>
+          <strong id="voucher-screen-bints">3,081 Bints</strong>
+        </div>
+
+        <div class="voucher-market-grid">
+          <div class="voucher-card brand-indomaret" onclick="redeemVoucher('Indomaret Rp50.000', 10000)">
+            <div class="voucher-top-banner">
+              <span class="brand-text">INDOMARET</span>
+              <span class="voucher-amount">Rp50.000</span>
+            </div>
+            <div class="voucher-body">
+              <h4>Indomaret Rp50.000</h4>
+              <p>e-voucher belanja</p>
+              <div class="voucher-price">10,000 Bints</div>
+            </div>
+          </div>
+
+          <div class="voucher-card brand-grab" onclick="redeemVoucher('GrabFood Rp25.000', 5000)">
+            <div class="voucher-top-banner">
+              <span class="brand-text">GRABFOOD</span>
+              <span class="voucher-amount">Rp25.000</span>
+            </div>
+            <div class="voucher-body">
+              <h4>GrabFood Rp25.000</h4>
+              <p>e-voucher makanan</p>
+              <div class="voucher-price">5,000 Bints</div>
+            </div>
+          </div>
+
+          <div class="voucher-card brand-dana" onclick="redeemVoucher('DANA Saldo Rp10.000', 2500)">
+            <div class="voucher-top-banner">
+              <span class="brand-text">DANA</span>
+              <span class="voucher-amount">Rp10.000</span>
+            </div>
+            <div class="voucher-body">
+              <h4>DANA Rp10.000</h4>
+              <p>Top Up Saldo DANA</p>
+              <div class="voucher-price">2,500 Bints</div>
+            </div>
+          </div>
+
+          <div class="voucher-card brand-steam" onclick="redeemVoucher('Steam Wallet $5', 12000)">
+            <div class="voucher-top-banner">
+              <span class="brand-text">STEAM</span>
+              <span class="voucher-amount">$5 USD</span>
+            </div>
+            <div class="voucher-body">
+              <h4>Steam Wallet $5</h4>
+              <p>Game Code Redeem</p>
+              <div class="voucher-price">12,000 Bints</div>
+            </div>
+          </div>
+
+          <div class="voucher-card brand-shopeepay" onclick="redeemVoucher('ShopeePay Rp20.000', 4500)">
+            <div class="voucher-top-banner">
+              <span class="brand-text">SHOPEEPAY</span>
+              <span class="voucher-amount">Rp20.000</span>
+            </div>
+            <div class="voucher-body">
+              <h4>ShopeePay Rp20.000</h4>
+              <p>Top Up Saldo Shopee</p>
+              <div class="voucher-price">4,500 Bints</div>
+            </div>
+          </div>
+
+          <div class="voucher-card brand-pln" onclick="redeemVoucher('Token PLN Rp20.000', 4000)">
+            <div class="voucher-top-banner">
+              <span class="brand-text">PLN</span>
+              <span class="voucher-amount">Rp20.000</span>
+            </div>
+            <div class="voucher-body">
+              <h4>Token Listrik PLN</h4>
+              <p>Strum Token 20 Ribu</p>
+              <div class="voucher-price">4,000 Bints</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= 11b. MY REWARDS SCREEN (redeemed voucher codes) ================= -->
+      <section id="screen-my-rewards" class="screen">
+        <div class="page-top-nav">
+          <button class="btn-back" onclick="navigateTo('screen-profile')"><i class="fa-solid fa-arrow-left"></i></button>
+          <h3 class="page-header-title">My Rewards</h3>
+        </div>
+
+        <div class="rewards-list" id="rewards-list-container">
+          <!-- Rendered by renderRewardsList() in script.js -->
+        </div>
+      </section>
+
+      <!-- ================= 12. ACTIVITY SCREEN (bottom-nav tab) ================= -->
+      <section id="screen-activity" class="screen no-padding">
+        <div class="activity-page-header">
+          <h2>Activity</h2>
+        </div>
+
+        <div class="activity-list" id="activity-list-container">
+          <!-- Rendered by renderActivityList() in script.js -->
+        </div>
+      </section>
+
+      <!-- ================= 12b. ACTIVITY DETAIL SCREEN (rating + documentation) ================= -->
+      <section id="screen-activity-detail" class="screen">
+        <div class="page-top-nav">
+          <button class="btn-back" onclick="navigateTo('screen-activity')"><i class="fa-solid fa-arrow-left"></i></button>
+          <h3 class="page-header-title">Detail Aktivitas</h3>
+        </div>
+
+        <div class="activity-detail-body">
+          <img id="activity-detail-banner" class="activity-detail-banner" src="" alt="Aktivitas">
+
+          <div class="activity-detail-heading">
+            <h2 id="activity-detail-title">Beach Clean Up</h2>
+            <span class="activity-status status-done" id="activity-detail-status">Selesai</span>
+          </div>
+          <div class="misi-date"><i class="fa-solid fa-calendar-day"></i> <span id="activity-detail-date">15 April 2025</span></div>
+
+          <div class="misi-reward-box">
+            <span class="reward-bints" id="activity-detail-bints">+200 Bints</span>
+            <span class="reward-exp" id="activity-detail-exp">+20 exp</span>
+          </div>
+
+          <!-- Documentation upload -->
+          <div class="activity-doc-section">
+            <h4>Dokumentasi</h4>
+            <div class="activity-doc-box" onclick="triggerDocUpload()">
+              <img id="activity-doc-preview" class="activity-doc-preview" src="" alt="Dokumentasi" style="display:none;">
+              <div class="activity-doc-placeholder" id="activity-doc-placeholder">
+                <i class="fa-solid fa-camera"></i>
+                <span>Tap untuk unggah dokumentasi</span>
+              </div>
+            </div>
+            <input type="file" id="activity-doc-input" accept="image/*" style="display:none" onchange="handleDocUpload(this)">
+            <button class="btn-outline" onclick="triggerDocUpload()"><i class="fa-solid fa-upload"></i> Unggah Dokumentasi</button>
+          </div>
+
+          <!-- Participant rating -->
+          <div class="activity-participants-section" id="activity-participants-section">
+            <h4>Rating Partisipan</h4>
+            <div id="activity-participants-list"></div>
+          </div>
+
+          <button class="btn-primary" id="activity-finish-btn" onclick="finishActivity()">Selesai</button>
+        </div>
+      </section>
+
+      <!-- ================= 13. NOTIFICATION SCREEN ================= -->
+      <section id="screen-notification" class="screen">
+        <div class="page-top-nav">
+          <button class="btn-back" onclick="navigateTo('screen-home')"><i class="fa-solid fa-arrow-left"></i></button>
+          <h3 class="page-header-title">Notifikasi</h3>
+        </div>
+
+        <div class="notif-list">
+          <div class="notif-item unread">
+            <div class="notif-icon-box green">
+              <i class="fa-solid fa-coins"></i>
+            </div>
+            <div class="notif-content">
+              <h4>Bonus Penyetoran Berhasil!</h4>
+              <p>Anda mendapatkan +125 Bints dari penyetoran sampah plastik 2.5 kg.</p>
+              <span class="notif-time">10 Menit Lalu</span>
+            </div>
+          </div>
+
+          <div class="notif-item">
+            <div class="notif-icon-box gold">
+              <i class="fa-solid fa-trophy"></i>
+            </div>
+            <div class="notif-content">
+              <h4>Naik Peringkat!</h4>
+              <p>Selamat! Anda berhasil mencapai Top 4 Leaderboard Minggu Ini.</p>
+              <span class="notif-time">2 Jam Lalu</span>
+            </div>
+          </div>
+
+          <div class="notif-item">
+            <div class="notif-icon-box blue">
+              <i class="fa-solid fa-user-plus"></i>
+            </div>
+            <div class="notif-content">
+              <h4>Teman Baru</h4>
+              <p>Paskal Irvaldi mulai mengikuti aktivitas daur ulangmu.</p>
+              <span class="notif-time">1 Hari Lalu</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+
+      <!-- ================= 13. PROFILE SCREEN ================= -->
+      <section id="screen-profile" class="screen">
+        <div class="profile-header">
+          <div class="profile-avatar-wrap">
+            <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=200&q=80" alt="Wojtyla">
+          </div>
+          <h3>Wojtyla</h3>
+          <p>0821-8466-8503 • Medan</p>
+          <div class="profile-level-badge"><i class="fa-solid fa-shield-halved"></i> Level 5 - Eco Warrior</div>
+        </div>
+
+        <!-- Bints / Voucher / EXP card (moved here from Home) -->
+        <div class="profile-balance-card">
+          <div class="profile-balance-top">
+            <div class="profile-balance-item" onclick="navigateTo('screen-activity')">
+              <div class="profile-balance-icon gold"><i class="fa-solid fa-coins"></i></div>
+              <div class="profile-balance-text">
+                <span id="profile-bints-val">3,081 Bints</span>
+                <small>Cek Bints Anda</small>
+              </div>
+            </div>
+            <div class="profile-balance-divider"></div>
+            <div class="profile-balance-item" onclick="navigateTo('screen-my-rewards')">
+              <div class="profile-balance-icon green"><i class="fa-solid fa-ticket"></i></div>
+              <div class="profile-balance-text">
+                <span id="profile-voucher-val">3 Voucher</span>
+                <small>Cek Voucher Anda</small>
+              </div>
+            </div>
+          </div>
+          <div class="profile-exp-bar-wrap">
+            <div class="profile-exp-bar-fill" id="profile-exp-bar-fill" style="width:66%"></div>
+          </div>
+          <div class="profile-exp-label" id="profile-exp-label">1,000/1,500 exp</div>
+        </div>
+
+        <div class="profile-stats-row">
+          <div class="profile-stat">
+            <span>03</span>
+            <small>Total Tugas</small>
+          </div>
+          <div class="profile-stat">
+            <span>4.8 <i class="fa-solid fa-star"></i></span>
+            <small>Rating User</small>
+          </div>
+          <div class="profile-stat">
+            <span>01</span>
+            <small>Tugas Berlangsung</small>
+          </div>
+        </div>
+
+        <div class="profile-menu-group-label">Account</div>
+        <div class="profile-menu-list">
+          <a href="#" class="profile-menu-item">
+            <i class="fa-regular fa-id-card"></i>
+            <span>Edit Profile</span>
+            <i class="fa-solid fa-chevron-right arrow"></i>
+          </a>
+          <a href="#" class="profile-menu-item">
+            <i class="fa-solid fa-shield-halved"></i>
+            <span>Security</span>
+            <i class="fa-solid fa-chevron-right arrow"></i>
+          </a>
+          <div class="profile-menu-item" onclick="navigateTo('screen-notification')">
+            <i class="fa-regular fa-bell"></i>
+            <span>Notifications</span>
+            <i class="fa-solid fa-chevron-right arrow"></i>
+          </div>
+          <div class="profile-menu-item" onclick="navigateTo('screen-activity')">
+            <i class="fa-regular fa-clock"></i>
+            <span>Riwayat Transaksi & Penyetoran</span>
+            <i class="fa-solid fa-chevron-right arrow"></i>
+          </div>
+          <div class="profile-menu-item" onclick="navigateTo('screen-badges')">
+            <i class="fa-solid fa-award" style="color:var(--accent-gold)"></i>
+            <span>Achievement &amp; Badges</span>
+            <i class="fa-solid fa-chevron-right arrow"></i>
+          </div>
+          <div class="profile-menu-item" onclick="toggleDarkMode()">
+            <i class="fa-solid fa-circle-half-stroke"></i>
+            <span>Mode Gelap / Terang</span>
+            <i class="fa-solid fa-chevron-right arrow"></i>
+          </div>
+        </div>
+
+        <div class="profile-menu-group-label">Support & About</div>
+        <div class="profile-menu-list">
+          <a href="#" class="profile-menu-item">
+            <i class="fa-regular fa-circle-question"></i>
+            <span>Help & Support</span>
+            <i class="fa-solid fa-chevron-right arrow"></i>
+          </a>
+          <a href="#" class="profile-menu-item">
+            <i class="fa-regular fa-file-lines"></i>
+            <span>Terms and Policies</span>
+            <i class="fa-solid fa-chevron-right arrow"></i>
+          </a>
+        </div>
+
+        <div class="profile-menu-group-label">Actions</div>
+        <div class="profile-menu-list">
+          <a href="#" class="profile-menu-item">
+            <i class="fa-regular fa-flag"></i>
+            <span>Report a problem</span>
+            <i class="fa-solid fa-chevron-right arrow"></i>
+          </a>
+          <div class="profile-menu-item logout" onclick="navigateTo('screen-login')">
+            <i class="fa-solid fa-arrow-right-from-bracket"></i>
+            <span>Keluar Akun</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= 15. ACHIEVEMENT & BADGES SCREEN ================= -->
+      <section id="screen-badges" class="screen no-padding">
+        <!-- Header gradient -->
+        <div class="badges-hero">
+          <button class="btn-back badges-back-btn" onclick="navigateTo('screen-profile')"><i class="fa-solid fa-arrow-left"></i></button>
+          <div class="badges-hero-avatar">
+            <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=200&q=80" alt="Wojtyla">
+          </div>
+          <h2 class="badges-hero-name">Wojtyla</h2>
+          <div class="badges-hero-level">
+            <i class="fa-solid fa-shield-halved"></i> Level 5 &mdash; Eco Warrior
+          </div>
+          <div class="badges-exp-bar-wrap">
+            <div class="badges-exp-bar-fill" style="width:66%"></div>
+          </div>
+          <div class="badges-exp-label">1,000 / 1,500 exp menuju Level 6</div>
+        </div>
+
+        <div class="badges-body">
+
+          <!-- Level progression -->
+          <h3 class="badges-section-title">Level Progression</h3>
+          <div class="badges-level-track">
+            <div class="level-step done">
+              <div class="level-step-circle"><i class="fa-solid fa-seedling"></i></div>
+              <span>Lvl 1</span>
+              <small>Rookie</small>
+            </div>
+            <div class="level-step-line done"></div>
+            <div class="level-step done">
+              <div class="level-step-circle"><i class="fa-solid fa-leaf"></i></div>
+              <span>Lvl 2</span>
+              <small>Explorer</small>
+            </div>
+            <div class="level-step-line done"></div>
+            <div class="level-step done">
+              <div class="level-step-circle"><i class="fa-solid fa-recycle"></i></div>
+              <span>Lvl 3</span>
+              <small>Recycler</small>
+            </div>
+            <div class="level-step-line done"></div>
+            <div class="level-step done">
+              <div class="level-step-circle"><i class="fa-solid fa-tree"></i></div>
+              <span>Lvl 4</span>
+              <small>Guardian</small>
+            </div>
+            <div class="level-step-line done"></div>
+            <div class="level-step current">
+              <div class="level-step-circle"><i class="fa-solid fa-shield-halved"></i></div>
+              <span>Lvl 5</span>
+              <small>Eco Warrior</small>
+            </div>
+            <div class="level-step-line"></div>
+            <div class="level-step locked">
+              <div class="level-step-circle"><i class="fa-solid fa-crown"></i></div>
+              <span>Lvl 6</span>
+              <small>Champion</small>
+            </div>
+          </div>
+
+          <!-- Earned badges -->
+          <h3 class="badges-section-title">Badge Diraih</h3>
+          <div class="badges-grid">
+            <div class="badge-card earned">
+              <div class="badge-icon" style="background:linear-gradient(135deg,#00A651,#00B55B)">
+                <i class="fa-solid fa-seedling"></i>
+              </div>
+              <span class="badge-name">First Step</span>
+              <span class="badge-desc">Setor pertama kali</span>
+            </div>
+            <div class="badge-card earned">
+              <div class="badge-icon" style="background:linear-gradient(135deg,#FF9500,#FFCD29)">
+                <i class="fa-solid fa-fire"></i>
+              </div>
+              <span class="badge-name">Hot Streak</span>
+              <span class="badge-desc">3 hari berturut-turut</span>
+            </div>
+            <div class="badge-card earned">
+              <div class="badge-icon" style="background:linear-gradient(135deg,#0084FF,#60B0FF)">
+                <i class="fa-solid fa-users"></i>
+              </div>
+              <span class="badge-name">Team Player</span>
+              <span class="badge-desc">Ikuti misi tim pertama</span>
+            </div>
+            <div class="badge-card earned">
+              <div class="badge-icon" style="background:linear-gradient(135deg,#8B5CF6,#C084FC)">
+                <i class="fa-solid fa-recycle"></i>
+              </div>
+              <span class="badge-name">Recycle King</span>
+              <span class="badge-desc">Setor 10 kg total</span>
+            </div>
+            <div class="badge-card earned">
+              <div class="badge-icon" style="background:linear-gradient(135deg,#E11D48,#FB7185)">
+                <i class="fa-solid fa-heart"></i>
+              </div>
+              <span class="badge-name">Earth Lover</span>
+              <span class="badge-desc">Share ke 3 teman</span>
+            </div>
+            <div class="badge-card earned">
+              <div class="badge-icon" style="background:linear-gradient(135deg,#14B8A6,#5EEAD4)">
+                <i class="fa-solid fa-shield-halved"></i>
+              </div>
+              <span class="badge-name">Eco Warrior</span>
+              <span class="badge-desc">Capai Level 5</span>
+            </div>
+          </div>
+
+          <!-- Locked badges -->
+          <h3 class="badges-section-title">Badge Belum Diraih</h3>
+          <div class="badges-grid">
+            <div class="badge-card locked">
+              <div class="badge-icon locked-icon">
+                <i class="fa-solid fa-lock"></i>
+              </div>
+              <span class="badge-name">Eco Champion</span>
+              <span class="badge-desc">Capai Level 6</span>
+            </div>
+            <div class="badge-card locked">
+              <div class="badge-icon locked-icon">
+                <i class="fa-solid fa-lock"></i>
+              </div>
+              <span class="badge-name">Beach Hero</span>
+              <span class="badge-desc">Selesaikan 5 misi pantai</span>
+            </div>
+            <div class="badge-card locked">
+              <div class="badge-icon locked-icon">
+                <i class="fa-solid fa-lock"></i>
+              </div>
+              <span class="badge-name">100kg Club</span>
+              <span class="badge-desc">Setor 100 kg total</span>
+            </div>
+            <div class="badge-card locked">
+              <div class="badge-icon locked-icon">
+                <i class="fa-solid fa-lock"></i>
+              </div>
+              <span class="badge-name">Top 1</span>
+              <span class="badge-desc">Raih #1 Leaderboard</span>
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- ================= 14. FIND FRIENDS SCREEN (Temukan Temanmu) ================= -->
+      <section id="screen-friends" class="screen">
+        <div class="page-top-nav">
+          <button class="btn-back" onclick="navigateTo('screen-profile')"><i class="fa-solid fa-arrow-left"></i></button>
+          <h3 class="page-header-title">Temukan Temanmu</h3>
+        </div>
+
+        <div class="friends-find-options">
+          <a href="#" class="friends-find-option">
+            <div class="friends-find-icon red"><i class="fa-solid fa-address-book"></i></div>
+            <span>Pilih dari daftar kontak</span>
+            <i class="fa-solid fa-chevron-right arrow"></i>
+          </a>
+          <a href="#" class="friends-find-option">
+            <div class="friends-find-icon gold"><i class="fa-solid fa-magnifying-glass"></i></div>
+            <span>Cari berdasarkan nama</span>
+            <i class="fa-solid fa-chevron-right arrow"></i>
+          </a>
+          <a href="#" class="friends-find-option">
+            <div class="friends-find-icon pink"><i class="fa-solid fa-share-nodes"></i></div>
+            <span>Bagikan tautan untuk mengundang teman</span>
+            <i class="fa-solid fa-chevron-right arrow"></i>
+          </a>
+        </div>
+
+        <h4 class="friends-section-title">Rekomendasi Teman</h4>
+        <div class="friends-recommend-list" id="friends-recommend-list">
+          <!-- Rendered by renderFriendRecommendations() in script.js -->
+        </div>
+      </section>
+
+    </div>
+
+    <!-- ================= BOTTOM NAVIGATION BAR ================= -->
+    <nav class="bottom-nav" id="bottom-nav" style="display:none;">
+      <button class="nav-item active" id="nav-home" onclick="navigateTo('screen-home')">
+        <i class="fa-solid fa-house"></i>
+        <span>Home</span>
+      </button>
+
+      <button class="nav-item" id="nav-rewards" onclick="navigateTo('screen-voucher')">
+        <i class="fa-solid fa-gift"></i>
+        <span>Rewards</span>
+      </button>
+
+      <button class="nav-item scan-btn-nav" id="nav-scan" onclick="navigateTo('screen-scan')">
+        <i class="fa-solid fa-qrcode"></i>
+      </button>
+
+      <button class="nav-item" id="nav-activity" onclick="navigateTo('screen-activity')">
+        <i class="fa-solid fa-clock-rotate-left"></i>
+        <span>Activity</span>
+      </button>
+
+      <button class="nav-item" id="nav-profile" onclick="navigateTo('screen-profile')">
+        <i class="fa-regular fa-user"></i>
+        <span>Profile</span>
+      </button>
+    </nav>
+
+    <!-- ================= SUCCESS NOTIFICATION MODAL ================= -->
+    <div class="modal-overlay" id="success-modal">
+      <div class="modal-card">
+        <div class="modal-icon-success">
+          <i class="fa-solid fa-circle-check"></i>
+        </div>
+        <h3 id="modal-title">Berhasil!</h3>
+        <p id="modal-msg">Transaksi atau penyetoran sampah Anda telah dikonfirmasi.</p>
+        <button class="btn-primary" onclick="closeModal('success-modal')">Tutup</button>
+      </div>
+    </div>
+
+    <!-- ================= ERROR NOTIFICATION MODAL ================= -->
+    <div class="modal-overlay" id="error-modal">
+      <div class="modal-card">
+        <div class="modal-icon-error">
+          <i class="fa-solid fa-circle-xmark"></i>
+        </div>
+        <h3 id="error-modal-title">Gagal!</h3>
+        <p id="error-modal-msg">Terjadi kesalahan.</p>
+        <button class="btn-error-close" onclick="closeModal('error-modal')">Tutup</button>
+      </div>
+    </div>
+
+    <!-- ================= DIRECTIONS CONFIRMATION MODAL ================= -->
+    <div class="modal-overlay" id="directions-modal">
+      <div class="modal-card">
+        <div class="modal-icon-map">
+          <i class="fa-solid fa-route"></i>
+        </div>
+        <h3>Buka Google Maps?</h3>
+        <p id="directions-modal-msg">Anda akan diarahkan ke Google Maps untuk petunjuk arah menuju TPS 3R Medan Baru.</p>
+        <div style="display:flex;gap:10px;margin-top:4px;">
+          <button class="btn-outline" style="flex:1;" onclick="closeModal('directions-modal')">Batal</button>
+          <button class="btn-googlemaps" style="flex:1;" onclick="confirmOpenMaps()">
+            <svg width="18" height="18" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M43.6 20.2H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.1 8 2.9l5.7-5.7C34.5 6.5 29.5 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.6-.4-3.8z" fill="#FFC107"/><path d="M6.3 14.7l6.6 4.8C14.7 16 19 13 24 13c3.1 0 5.8 1.1 8 2.9l5.7-5.7C34.5 6.5 29.5 4 24 4 16.3 4 9.7 8.3 6.3 14.7z" fill="#FF3D00"/><path d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.3 35.5 26.8 36 24 36c-5.2 0-9.7-3.3-11.3-8H6.4C9.8 36.8 16.3 44 24 44z" fill="#4CAF50"/><path d="M43.6 20.2H42V20H24v8h11.3c-.8 2.3-2.3 4.2-4.2 5.6l6.2 5.2C37.2 38.1 44 33 44 24c0-1.3-.1-2.6-.4-3.8z" fill="#1976D2"/></svg>
+            Buka di Google Maps
+          </button>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
